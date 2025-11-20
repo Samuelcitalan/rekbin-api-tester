@@ -1,0 +1,36 @@
+<div class="card">
+  <h2>Realizar petición</h2>
+
+  <!-- URL -->
+  <label>URL:</label>
+  <input type="text" [(ngModel)]="url" placeholder="https://api.example.com/data">
+
+  <!-- Método HTTP -->
+  <label>Método:</label>
+  <select [(ngModel)]="method">
+    <option>GET</option>
+    <option>POST</option>
+    <option>PUT</option>
+    <option>DELETE</option>
+    <option>PATCH</option>
+  </select>
+
+  
+  <label>Headers: </label>
+  <button class="add-header-btn" (click)="addHeader()">Agregar header</button>
+
+  <div *ngFor="let h of headers; let i = index" class="header-row">
+    <input type="text" [(ngModel)]="h.key" placeholder="Clave">
+    <input type="text" [(ngModel)]="h.value" placeholder="Valor">
+    <button class="remove-btn" (click)="removeHeader(i)">×</button>
+</div>
+
+
+  <!-- Body JSON -->
+   <br><br>
+  <label>Body (JSON):</label>
+  <textarea rows="5" [(ngModel)]="body" placeholder='{ "name": "Samuel" }'></textarea>
+
+ 
+  <button class="send" (click)="submit()">Enviar petición</button>
+</div>

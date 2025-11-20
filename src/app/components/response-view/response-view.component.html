@@ -1,0 +1,9 @@
+<div class="card" *ngIf="response">
+  <h2>Respuesta</h2>
+
+  <p><strong>Status:</strong> {{ response.status }}</p>
+  <p><strong>Tiempo:</strong> {{ response.time }} ms</p>
+
+  <h3>JSON:</h3>
+  <pre>{{ response.data | json }}</pre>
+</div>
